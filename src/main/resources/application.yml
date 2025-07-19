@@ -12,12 +12,57 @@ spring:
 #       native:
 #          search-locations: "classpath:/config"
         git:
-          uri: "https://github.com/Joh0/ConfigServerMicroservice"
+          uri: "https://github.com/Joh0/ConfigServerConfigFiles"
           default-label: main
-          timeout: 5
+          timeout: 10
           clone-on-start: true
           force-pull: true
+  #rabbitmq
+  #https://www.rabbitmq.com/docs/download
+  #Run this before config server for busrefresh
+  # latest RabbitMQ 4.x
+  #docker run -it --rm --name rabbitmq -p 5672:5672 -p 15672:15672 rabbitmq:4-management
+  rabbitmq:
+    host: "localhost"
+    port: 5672
+    username: "guest"
+    password: "guest"
+#hookdeck
+#https://console.hookdeck.com/
+#1. Install hookdeck with docker (Ignore)
+#docker pull hookdeck/hookdeck-cli
+#2. Check version
+#docker run --rm -it hookdeck/hookdeck-cli version
+#3. Run hookdeck with docker
+#docker run --rm -it hookdeck/hookdeck-cli login --cli-key 53fbt0g1c62rt7zr32yb37eb7d1drbn6r2h88avn8zpqqtsszw
+#4. Listen to config server port
+#docker run --rm -it hookdeck/hookdeck-cli listen 8071 source --cli-path /monitor
 
+#1. Install hookdeck with windows
+#scoop bucket add hookdeck https://github.com/hookdeck/scoop-hookdeck-cli.git
+#scoop install hookdeck
+#2. Run hookdeck with docker
+#hookdeck login --cli-key 53fbt0g1c62rt7zr32yb37eb7d1drbn6r2h88avn8zpqqtsszw
+#3. Listen to config server port (Run this after config server is running)
+#hookdeck listen 8071 source --cli-path /monitor
+#4. Put source URL as Payload URL in github
+
+encrypt:
+  key: "uO6NJgW5UD"
+
+
+# latest RabbitMQ 4.x
+#Run the below first then config server then microservices
+#Only need to invoke POST method busrefresh for 1 microservice, and all microservices that are connected to rabbitmq will be refreshed.
+#docker run -it --rm --name rabbitmq -p 5672:5672 -p 15672:15672 rabbitmq:4-management
+
+
+#Expose all management (actuator) endpoints
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
 
 
 
